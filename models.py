@@ -13,3 +13,9 @@ class Visit(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     visitor_id: Mapped[str] = mapped_column(String(36), nullable=False)
     visited_at: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    browser: Mapped[str] = mapped_column(
+        String(32),
+        nullable=False,
+        default="Other",
+        server_default="Other",
+    )
